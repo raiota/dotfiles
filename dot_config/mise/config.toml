@@ -12,6 +12,7 @@ paranoid = true
 # マイナー以上はここを書き換える。ほかは latest か lts にして、版は mise.lock で固定する。
 bun = "1.4"
 go = "1.27"
+agent-browser = "latest"
 lua-language-server = "latest"
 markdownlint-cli2 = "latest"
 marksman = "latest"
