@@ -43,8 +43,6 @@ return {
 				lualine_a = {
 					{
 						"mode",
-						separater = { left = "" },
-						right_padding = 2,
 					},
 				},
 				lualine_b = {
