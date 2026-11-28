@@ -27,4 +27,6 @@ stylua = "latest"
 "npm:typescript-language-server" = "latest"
 "npm:@redocly/cli" = "latest"
 "npm:@nulab/bee" = "latest"
+# cf は 1.0.0 の正式版まではプレリリースしかなく、latest だと公開前の古い 0.x が選ばれるので版を書く。
+"npm:cf" = "1.0.0-rc.5"
 ghcup = "latest"
