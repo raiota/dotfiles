@@ -4,5 +4,8 @@
 # ほかのツールと同じ Catppuccin Macchiato にする
 theme = "catppuccin-macchiato"
 
+# Ghostty の半透明な背景を透かす（追加・削除行の色付けは残る）
+transparent_background = true
+
 # 表示を切り替えてから終了しても、このファイルに保存するかどうかを聞かない（設定は dotfiles で管理する）
 prompt_save_view_preferences = false
