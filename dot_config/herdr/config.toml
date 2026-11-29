@@ -108,9 +108,10 @@ rows = [
 delivery = "terminal"
 
 [experimental]
-# prefix を押してから次のキーまでのあいだ、入力ソースを英数に切り替える
-# （日本語入力のままでも Ctrl+A → c が効く）
-switch_ascii_input_source_in_prefix = true
+# prefix を押してから次のキーまでのあいだ、入力ソースを英数に切り替える機能は切っておく。
+# herdr が外から ABC → macSKK と入力ソースを選び直すと、ときどき macSKK の変換が効かなくなるため
+# （2026-11-29 から様子見。ひらがなモードでは prefix の前に l で英数にする）
+switch_ascii_input_source_in_prefix = false
 # Claude Code に日本語を打つとき、変換候補のウィンドウをカーソルの位置に出す
 reveal_hidden_cursor_for_cjk_ime = true
 cjk_ime_agents = ["claude"]
