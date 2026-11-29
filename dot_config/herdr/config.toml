@@ -61,13 +61,14 @@ description = "lazygit"
 width = "90%"
 height = "90%"
 
-# フォーカスしているペインの作業ディレクトリで hunk を開き、まだコミットしていない変更をまとめて読む。
-# hunk がエラーで終わったとき（git の管理下でないディレクトリなど）は、メッセージを読めるように Enter まで閉じない
+# フォーカスしているペインの作業ディレクトリで hunk を開き、main から今の作業ツリーまでの変更をまとめて読む。
+# コミット済みの分もまだコミットしていない分も入る（main 上ではコミットしていない分だけになる）。
+# hunk がエラーで終わったとき（git の管理下でないディレクトリ、main がないリポジトリなど）は、メッセージを読めるように Enter まで閉じない
 [[keys.command]]
 key = "prefix+alt+d"
 type = "popup"
-command = 'cd "$("$HERDR_BIN_PATH" pane get "$HERDR_ACTIVE_PANE_ID" | jq -r .result.pane.foreground_cwd)"; hunk diff || read -r _'
-description = "hunk diff"
+command = 'cd "$("$HERDR_BIN_PATH" pane get "$HERDR_ACTIVE_PANE_ID" | jq -r .result.pane.foreground_cwd)"; hunk diff main || read -r _'
+description = "hunk diff main"
 width = "90%"
 height = "90%"
 
