@@ -8,10 +8,12 @@ npm.package_manager = "pnpm"
 paranoid = true
 
 [tools]
-# ランタイム（bun・go）はマイナーまで書く。パッチは `mise upgrade` で上がり、
-# マイナー以上はここを書き換える。ほかは latest か lts にして、版は mise.lock で固定する。
+# ランタイム（bun・go・java）は、勝手に上がってほしくない桁まで書く（java は LTS のメジャー）。
+# その下は `mise upgrade` で上がり、それより上はここを書き換える。ほかは latest か lts にして、
+# 版は mise.lock で固定する。
 bun = "1.4"
 go = "1.27"
+java = "temurin-25"
 agent-browser = "latest"
 lua-language-server = "latest"
 markdownlint-cli2 = "latest"
