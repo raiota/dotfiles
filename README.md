@@ -13,7 +13,7 @@ chezmoi init --apply raiota
 
 ## Update
 
-Run `dotup` (a fish function) on one machine. It updates the mise tools while skipping releases younger than 3 days, locks them for every platform, then commits and pushes `mise.lock` together with any uncommitted edits to the mise config. Other machines install the same versions with `chezmoi update`.
+Run `mise run dotup` (a global mise task) on one machine. It updates the mise tools while skipping releases younger than 3 days, locks them for every platform, then commits and pushes `mise.lock` together with any uncommitted edits to the mise config. Other machines install the same versions with `chezmoi update`.
 
 Keep mise up to date on every machine: a mise older than the lockfile format refuses to read `mise.lock`.
 

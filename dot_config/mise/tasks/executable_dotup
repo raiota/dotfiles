@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+#MISE description="Update the mise tools, then commit and push the lock"
+#MISE dir="{{env.HOME}}"
+#MISE raw=true
+# mise run dotup で動かす。
+# 公開から 3 日たっていない版は、config.toml の minimum_release_age が自動で避ける。
+# 更新するのは 1 台だけにする。ほかのマシンは chezmoi update で同じ版を入れる。
+# mise は今いる場所のプロジェクト設定も拾うので、上の dir でホームに移ってから動かす。
+set -euo pipefail
+
+src=$(chezmoi source-path)
+dir=dot_config/mise
+lock=$dir/private_mise.lock
+branch=$(git -C "$src" branch --show-current)
+if [ "$branch" != main ]; then
+  echo "dotup: the chezmoi source is on '$branch', not main" >&2
+  exit 1
+fi
+
+# HEAD と作業ツリーの mise.lock を比べて、版が変わったツールを 1 行ずつ出す
+version_changes() {
+  git -C "$src" show "HEAD:$lock" | awk '
+    FNR == 1 { file++ }
+    /^\[\[tools\./ {
+      name = $0
+      sub(/^\[\[tools\./, "", name); sub(/\]\]$/, "", name); gsub(/"/, "", name)
+      next
+    }
+    /^version = / && name != "" {
+      v = $3; gsub(/"/, "", v)
+      if (file == 1) old[name] = v; else new[name] = v
+      name = ""
+    }
+    END {
+      for (n in new) {
+        if (!(n in old)) printf "- %s: added %s\n", n, new[n]
+        else if (old[n] != new[n]) printf "- %s: %s -> %s\n", n, old[n], new[n]
+      }
+      for (n in old) if (!(n in new)) printf "- %s: removed\n", n
+    }
+  ' - "$src/$lock" | sort
+}
+
+# ほかのマシンや Dependabot の変更を取り込み、ソースの config.toml と lock をホームに書く
+git -C "$src" pull --ff-only
+chezmoi apply ~/.config/mise
+
+mise install
+if ! mise upgrade --dry-run-code; then
+  # 上がるものがあるので、上の一覧を見てから進める
+  if [ -t 0 ]; then
+    read -r -p 'dotup: upgrade, commit and push? [Y/n] ' answer
+    case $answer in [nN]*) exit 0 ;; esac
+  fi
+  mise upgrade
+fi
+# 新しい版の、ほかのプラットフォーム（WSL の linux-x64 など）の分も埋める
+mise lock --global
+
+chezmoi re-add ~/.config/mise/mise.lock
+# npm などの依存グラフ（sidecar）を mise が書くようになったら、それも配る
+if [ -d ~/.config/mise/locks ]; then
+  chezmoi add ~/.config/mise/locks
+fi
+
+git -C "$src" add -A -- "$dir"
+if git -C "$src" diff --cached --quiet -- "$dir"; then
+  echo 'dotup: nothing to commit'
+  exit 0
+fi
+changes=$(version_changes)
+changes=${changes:-'- refresh the lock entries'}
+echo "$changes"
+git -C "$src" commit -q -m 'chore: [mise] update tools' -m "$changes" -- "$dir"
+git -C "$src" push

@@ -1,0 +1,2 @@
+# dotup は mise のタスク（mise run dotup）に移したので、配っていた fish 関数を消す
+.config/fish/functions/dotup.fish

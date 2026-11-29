@@ -55,7 +55,11 @@
       "Read(!**/.env.sample)",
       "Read(**/*aws*)",
       "Read(**/*key)",
-      "Read(**/*token*)",
+      "Read(**/token)",
+      "Read(**/.*token*)",
+      "Read(**/*_token)",
+      "Read(**/*token.json)",
+      "Read(**/*token.txt)",
       "Read(**/*secrets*)",
       "Read(**/*production*)",
       "Read(~/.ssh/**)",
@@ -65,7 +69,11 @@
       "Edit(**/*key)",
       "Edit(**/*production*)",
       "Edit(**/*secrets*)",
-      "Edit(**/*token*)",
+      "Edit(**/token)",
+      "Edit(**/.*token*)",
+      "Edit(**/*_token)",
+      "Edit(**/*token.json)",
+      "Edit(**/*token.txt)",
       "Edit(~/.ssh/**)",
       "mcp__supabase__execute_sql"
     ],
@@ -91,11 +99,7 @@
   },
   "sandbox": {
     "enabled": true,
-    "excludedCommands": [
-      "gh *",
-      "docker *",
-      "herdr *"
-    ],
+    "excludedCommands": ["gh *", "docker *", "herdr *", "agent-browser *"],
     "filesystem": {
       "allowWrite": [
         "~/.npm",
