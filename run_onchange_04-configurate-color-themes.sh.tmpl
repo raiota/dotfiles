@@ -1,4 +1,14 @@
 #!/usr/bin/env fish
+# bat のテーマを入れて、bat のキャッシュを作り直す。
+#
+# bat のキャッシュ（~/.cache/bat）は作った bat の版でしか読めないので、
+# brew で bat を上げたら作り直す必要がある。下の版が変わったときに再実行される:
+# bat: {{ if lookPath "bat" }}{{ output "bat" "--version" | trim }}{{ end }}
+
+if not command -q bat
+    echo "chezmoi: bat is not installed; skipped bat theme setup" >&2
+    exit 0
+end
 
 ## [catppuccin/bat: 🦇️ Soothing pastel theme for Bat](https://github.com/catppuccin/bat)
 # Pinned to a commit so a later push to catppuccin/bat cannot change what gets installed.
