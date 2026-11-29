@@ -58,8 +58,9 @@ fi
 mise lock --global
 
 chezmoi re-add ~/.config/mise/mise.lock
-# npm などの依存グラフ（sidecar）を mise が書くようになったら、それも配る
-if [ -d ~/.config/mise/locks ]; then
+# npm などの依存グラフ（sidecar）を mise が書くようになったら、それも配る。
+# 空のディレクトリを足すと chezmoi が .keep を作るので、中身があるときだけにする
+if [ -n "$(ls -A ~/.config/mise/locks 2>/dev/null)" ]; then
   chezmoi add ~/.config/mise/locks
 fi
 
