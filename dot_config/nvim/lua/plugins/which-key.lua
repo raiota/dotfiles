@@ -7,16 +7,14 @@ return {
 			{
 				mode = { "n", "v" },
 				{
-					"<leader>a",
-					group = "Copilot Chat",
-					icon = { icon = "" },
-				},
-				{
 					"<leader>c",
 					group = "Claude Code",
 					icon = { icon = "󰛄" },
 				},
+				{ "<leader>d", group = "Duck" },
+				{ "<leader>g", group = "Git" },
 				{ "<leader>l", group = "LSP" },
+				{ "<leader>m", group = "Markdown" },
 				{
 					"<leader>f",
 					group = "Finder",

@@ -5,24 +5,8 @@ return {
 	dependencies = {
 		"rafamadriz/friendly-snippets",
 	},
-	keys = {
-		{
-			"<C-l>",
-			function()
-				require("luasnip").jump(1)
-			end,
-			{ mode = { "i", "s" }, silent = true },
-		},
-		{
-			"<C-h>",
-			function()
-				require("luasnip").jump(-1)
-			end,
-			{ mode = { "i", "s" }, silent = true },
-		},
-	},
+	-- スニペット内の移動は blink.cmp の <Tab> / <S-Tab> で行う
 	config = function()
 		require("luasnip.loaders.from_vscode").lazy_load()
 	end,
 }
-
