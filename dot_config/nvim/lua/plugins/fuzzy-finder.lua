@@ -58,5 +58,11 @@ return {
 			desc = "Changed files (git)",
 			mode = "n",
 		},
+		{
+			"<leader>fk",
+			"<cmd>FzfLua keymaps<cr>",
+			desc = "Search keymaps",
+			mode = "n",
+		},
 	},
 }
