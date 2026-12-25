@@ -4,7 +4,9 @@ lockfile = true
 # 公開直後のバージョンは選ばない（pnpm / bun / Dependabot と同じ 3 日）。mise の既定は 24 時間。
 minimum_release_age = "3d"
 not_found_auto_install = false
-npm.package_manager = "pnpm"
+# paranoid が求める npm の provenance を検証できるのは、mise に埋め込まれた aube だけ。
+# 依存のクールダウン（minimum_release_age）と trustPolicy=no-downgrade も aube が守る。
+npm.package_manager = "aube"
 paranoid = true
 
 [tools]
