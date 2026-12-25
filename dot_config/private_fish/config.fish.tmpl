@@ -21,8 +21,6 @@ fish_add_path "{{ .chezmoi.homeDir }}/.ghcup/bin"
 #   * Rust
 #   * cargo install したバイナリ（cargo-deny / wasm-pack）
 fish_add_path "{{ .chezmoi.homeDir }}/.cargo/bin"
-#   * rustup
-fish_add_path (brew --prefix rustup)/bin
 #   * Homebrew
 {{ if eq .chezmoi.os "darwin" -}}
 eval (/opt/homebrew/bin/brew shellenv fish)
@@ -30,6 +28,8 @@ eval (/opt/homebrew/bin/brew shellenv fish)
 test -d ~/.linuxbrew; and eval (~/.linuxbrew/bin/brew shellenv fish)
 test -d /home/linuxbrew/.linuxbrew; and eval (/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)
 {{ end -}}
+#   * rustup（brew を使うので、Homebrew の設定より後に置く）
+fish_add_path (brew --prefix rustup)/bin
 
 # Environment Variables
 set -gx theme_color_scheme "Catppuccin Macchiato"

@@ -109,9 +109,12 @@
         "~/.npm",
         "~/Library/pnpm/store",
         "~/Library/Caches/pnpm",
+        "~/.local/share/pnpm/store",
+        "~/.cache/pnpm",
         "~/.bun/install/cache",
         "~/go/pkg/mod",
         "~/Library/Caches/go-build",
+        "~/.cache/go-build",
         "~/.cache/uv",
         "~/.cargo/registry",
         "~/.cargo/git"

@@ -1,3 +1,22 @@
+{{- /*
+  端末ごとの違いは、ここで決めるデータで出し分ける。
+  - profile: 端末の用途（personal か work）。初回の `chezmoi init` で尋ね、答えを保存する
+  - wsl: WSL の中かどうか。カーネルの名前から判定する
+  init をやり直していない端末にはこのデータが無いので、使う側は `get . "profile"` のように
+  書いて、無くてもエラーにならないようにする（無いときは personal、WSL ではない扱い）。
+*/ -}}
+{{- $profile := "personal" -}}
+{{- if not (env "CI") -}}
+{{-   $profile = promptChoiceOnce . "profile" "What is this machine for" (list "personal" "work") "personal" -}}
+{{- end -}}
+{{- $wsl := false -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $wsl = contains "microsoft" (get .chezmoi.kernel "osrelease" | default "" | lower) -}}
+{{- end -}}
+[data]
+profile = {{ $profile | quote }}
+wsl = {{ $wsl }}
+
 [diff]
 command = "delta"
 pager = "delta"
