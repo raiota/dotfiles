@@ -41,7 +41,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
--- Markdown では行末記号を表示しない（装飾した表やコードブロックの右側に残って読みにくいため）
+-- Markdown では行末記号を表示しない（表や長い文章の右端に並んで読みにくいため）
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "markdown",
 	callback = function()
