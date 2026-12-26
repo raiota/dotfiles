@@ -6,7 +6,6 @@ README.md
 !.config/claude/CLAUDE.md
 !.config/claude/settings.json
 !.config/claude/statusline.sh
-!.config/claude/hooks
 !.config/claude/skills
 # herdr のスキルは `herdr --skill` の出力から作るので、herdr の無いマシンには置かない
 {{ if not (lookPath "herdr") }}
@@ -28,4 +27,9 @@ README.md
 # WSL ではターミナルアプリを Windows 側で動かすので、Ghostty の設定は配らない
 {{ if get . "wsl" }}
 .config/ghostty
+{{ end }}
+
+# Rex のデスクトップアプリは macOS だけなので、ほかの OS には設定を配らない
+{{ if ne .chezmoi.os "darwin" }}
+.config/rex
 {{ end }}

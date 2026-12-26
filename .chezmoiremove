@@ -1,4 +1,8 @@
 # dotup は mise のタスク（mise run dotup）に移したので、配っていた fish 関数を消す
 .config/fish/functions/dotup.fish
+# 通知はターミナル（herdr、Rex、Ghostty）に任せるので、Claude Code の hook 用のスクリプトを消す
+.config/claude/hooks/desktop-notify.sh
+.config/claude/hooks/notify.sh
+.config/claude/hooks/stop.sh
 .config/nvim/lua/plugins/markview.nvim.lua
 .config/nvim/after/lsp/ts_ls.lua
