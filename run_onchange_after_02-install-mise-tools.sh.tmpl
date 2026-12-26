@@ -13,8 +13,4 @@ if ! command -v mise >/dev/null 2>&1; then
   exit 0
 fi
 
-# fish 以外から chezmoi を実行しても、pnpm がクールダウンの設定（~/.config/pnpm/config.yaml）を
-# 読むように、config.fish と同じ場所を使う
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-{{ .chezmoi.homeDir }}/.config}"
-
 mise install
