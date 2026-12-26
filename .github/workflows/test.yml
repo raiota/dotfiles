@@ -1,7 +1,14 @@
 name: test
 
 on:
-  - workflow_dispatch
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -10,6 +17,8 @@ env:
   WORK_GIT_USERNAME: Test User
   WORK_GIT_EMAIL: test@example.com
   CI: "true"
+  # mise が GitHub の API で配布物を検証するときの回数制限を緩める
+  GITHUB_TOKEN: ${{ github.token }}
 
 jobs:
   test-on-macos:
@@ -30,5 +39,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Homebrew は入っているが、PATH には入っていない
+      - name: Add Homebrew to PATH
+        run: |
+          echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+          echo "/home/linuxbrew/.linuxbrew/sbin" >> "$GITHUB_PATH"
       - name: Install dotfiles
         run: sh -c "$(curl -fsLS --proto '=https' --tlsv1.2 https://get.chezmoi.io)" -- init --apply -S .

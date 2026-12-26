@@ -40,14 +40,13 @@ brew "starship"
 brew "tree"
 brew "uv"
 brew "wget"
-brew "yap"
 brew "yt-dlp"
 brew "zellij"
 
 {{ if eq .chezmoi.os "darwin" -}}
+brew "yap"
 cask "claude"
 cask "claude-code"
-cask "discord"
 cask "docker-desktop"
 cask "font-inter"
 cask "font-noto-sans-jp"
@@ -66,4 +65,8 @@ cask "raycast"
 cask "sequel-ace"
 cask "terminal-browser"
 cask "zed"
+{{   if ne (get . "profile") "work" -}}
+# 仕事用の端末には入れないもの
+cask "discord"
+{{   end -}}
 {{ end -}}
