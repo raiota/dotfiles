@@ -29,3 +29,8 @@ README.md
 {{ if get . "wsl" }}
 .config/ghostty
 {{ end }}
+
+# Rex のデスクトップアプリは macOS だけなので、ほかの OS には設定を配らない
+{{ if ne .chezmoi.os "darwin" }}
+.config/rex
+{{ end }}
