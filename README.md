@@ -11,6 +11,10 @@ brew install chezmoi
 chezmoi init --apply raiota
 ```
 
+`chezmoi init` asks what the machine is for (`personal` or `work`) and detects WSL by itself. The answers live in `~/.config/chezmoi/chezmoi.toml` and decide which apps and settings the machine gets. On a machine set up before this question existed, run `chezmoi init` once; until then it counts as `personal`.
+
+On Windows, run all of this inside WSL. Only the terminal app and its settings live on the Windows side.
+
 ## Update
 
 Run `mise run dotup` (a global mise task) on one machine. It updates the mise tools while skipping releases younger than 3 days, locks them for every platform, then commits and pushes `mise.lock` together with any uncommitted edits to the mise config. Other machines install the same versions with `chezmoi update`.
@@ -50,8 +54,8 @@ Firstly, applying this project will generate git configuration directories like 
 ├── .gitconfig
 ├── .gitconfig.ghq
 └── repos/
-    ├── personal/
-    ├── read/
+    ├── mine/
+    ├── ref/
     └── work/
         └── .gitconfig
 ```

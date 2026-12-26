@@ -24,3 +24,8 @@ README.md
 # lazy.nvim の lock は各マシンの実行時の状態なので配らない。
 # 更新は lazy の checker が 30 日ごとに知らせるので、各マシンで :Lazy sync する
 .config/nvim/lazy-lock.json
+
+# WSL ではターミナルアプリを Windows 側で動かすので、Ghostty の設定は配らない
+{{ if get . "wsl" }}
+.config/ghostty
+{{ end }}
