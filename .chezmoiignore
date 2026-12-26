@@ -6,6 +6,7 @@ README.md
 !.config/claude/CLAUDE.md
 !.config/claude/settings.json
 !.config/claude/statusline.sh
+!.config/claude/agents
 !.config/claude/skills
 # herdr のスキルは `herdr --skill` の出力から作るので、herdr の無いマシンには置かない
 {{ if not (lookPath "herdr") }}

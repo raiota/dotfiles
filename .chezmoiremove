@@ -6,3 +6,5 @@
 .config/claude/hooks/stop.sh
 .config/nvim/lua/plugins/markview.nvim.lua
 .config/nvim/after/lsp/ts_ls.lua
+# 作業の分担は Claude Code 本体のサブエージェント（agents/implementer.md）に任せるので、自作のスキルを消す
+.config/claude/skills/delegate
