@@ -40,3 +40,11 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.cmd("wincmd L")
 	end,
 })
+
+-- Markdown では行末記号を表示しない（表や長い文章の右端に並んで読みにくいため）
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	callback = function()
+		vim.opt_local.listchars:remove("eol")
+	end,
+})

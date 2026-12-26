@@ -4,3 +4,5 @@
 .config/claude/hooks/desktop-notify.sh
 .config/claude/hooks/notify.sh
 .config/claude/hooks/stop.sh
+.config/nvim/lua/plugins/markview.nvim.lua
+.config/nvim/after/lsp/ts_ls.lua

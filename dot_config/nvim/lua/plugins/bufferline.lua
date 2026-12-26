@@ -39,12 +39,14 @@ return {
 		{
 			"<Tab>",
 			"<cmd>BufferLineCycleNext<CR>",
-			{ silent = true, noremap = true, desc = "Buffer Next" },
+			silent = true,
+			desc = "Next buffer",
 		},
 		{
 			"<S-Tab>",
 			"<cmd>BufferLineCyclePrev<CR>",
-			{ silent = true, noremap = true, desc = "Buffer Prev" },
+			silent = true,
+			desc = "Previous buffer",
 		},
 	},
 }
