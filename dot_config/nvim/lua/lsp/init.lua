@@ -8,7 +8,8 @@ local lsp_names = {
 	"marksman",
 	"pyright",
 	"ruff",
-	"ts_ls",
+	-- TypeScript 7 からは tsc 自身が言語サーバーになった（typescript-language-server は 7 では動かない）
+	"tsc",
 	"yamlls",
 }
 
