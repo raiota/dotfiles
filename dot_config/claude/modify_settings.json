@@ -8,9 +8,9 @@
     /plugin で足した項目は残す。
   - .chezmoitemplates/claude-settings.defaults.json のキー: 実機に無いときだけ入れる。
   - それ以外のキー: Claude Code が書いた値をそのまま残す。
-  - hooks は dotfiles が所有するが、`herdr integration install` が足した項目
+  - hooks は dotfiles が所有する（いまは空。通知はターミナルに任せる）。ただし、`herdr integration install` が足した項目
     （hooks/herdr-agent-state.sh を呼ぶグループ）と `rex skill setup` が足した項目
-    （rex を呼ぶグループ）だけは実機のものを残す。コマンドに絶対パスが入るうえ、
+    （rex を呼ぶグループ）は実機のものを残す。コマンドに絶対パスが入るうえ、
     herdr や Rex の更新で形が変わるので、宣言には書かない。
 
   sprig の merge は false を空値として扱い、宣言した false が実機の true に負けるので、

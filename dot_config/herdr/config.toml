@@ -101,8 +101,7 @@ rows = [
   ] }, "git_status"],
 ]
 
-# エージェントが止まった・終わったときの通知は herdr に任せる
-# （Claude Code の hook は、herdr のペインの中では鳴らさない: ~/.config/claude/hooks）
+# エージェントが止まった・終わったときの通知は herdr に任せる（Claude Code の hook では通知しない）
 [ui.toast]
 # Ghostty に通知を出してもらう。Ghostty は「前面にあって、その画面にフォーカスがある」間は
 # バナーを出さないので、ターミナルを見ている間はサイドバーと音、離れている間はバナーになる
