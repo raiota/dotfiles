@@ -49,10 +49,9 @@ herdr integration install claude
 
 [Rex](https://www.superlogical.com/rex) is on trial as a replacement for herdr in Ghostty. `~/.config/rex/init.lua` gives it the same keys: `Ctrl+A` is the prefix, and `Ctrl+A f` opens a repository as a session.
 
-On each Mac, once:
+On each Mac, start Rex once, open the command palette (`Cmd+Shift+P`) and run `Apply Dotfiles Settings`. The font, theme and notifications live in the app, not in `init.lua`.
 
-1. Start Rex, open the command palette (`Cmd+Shift+P`) and run `Apply Dotfiles Settings`. The font, theme and notifications live in the app, not in `init.lua`.
-2. Run `rex skill setup` so agents know how to use Rex and Claude Code sessions resume after a restart. `chezmoi apply` keeps the hook entry this adds.
+`chezmoi apply` installs the Rex skill and hook for Claude Code (`rex skill setup`), so agents know how to use Rex and sessions resume after a restart.
 
 Rex does not watch its config: after `chezmoi apply`, reload it with `Ctrl+A Shift+R`.
 

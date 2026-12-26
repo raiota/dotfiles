@@ -1,0 +1,15 @@
+#!/bin/bash
+{{ if eq .chezmoi.os "darwin" -}}
+# Claude Code に Rex のスキルと hook を入れる（エージェントが Rex を操作でき、再起動後に会話を再開できる）。
+# 中身は Rex の版に合わせて変わるので dotfiles には置かず、毎回の apply で確かめる。最新なら何も変わらない。
+
+command -v rex >/dev/null 2>&1 || exit 0
+
+# fish 以外から chezmoi を実行しても ~/.claude を触らないように、config.fish と同じ場所を使う
+export CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-{{ .chezmoi.homeDir }}/.config/claude}"
+if ! out="$(rex skill setup --agent claude 2>&1)"; then
+  printf '%s\n' "${out}" >&2
+  echo "chezmoi: could not set up the Rex skill; run rex skill setup" >&2
+fi
+exit 0
+{{ end -}}

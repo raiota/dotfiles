@@ -34,6 +34,12 @@ jobs:
       # Lua の構文やキー名の誤りを見つける。アプリ側のアクション名の誤りまでは見つからない
       - name: Check the Rex config
         run: rex config check
+      # apply をもう一度しても、Rex が足した hook が残ることまで確かめる
+      - name: Check the Rex skill for Claude Code
+        run: |
+          chezmoi apply -S . --force
+          CLAUDE_CONFIG_DIR="$HOME/.config/claude" rex skill status
+          jq -e '.hooks.SessionStart | tostring | contains("rex")' ~/.config/claude/settings.json
   test-on-ubuntu:
     name: test on Ubuntu
     runs-on: ubuntu-latest
