@@ -49,9 +49,6 @@ end
 
 return {
 	"saghen/blink.cmp",
-	dependencies = {
-		"fang2hou/blink-copilot",
-	},
 	version = "*",
 	event = { "InsertEnter", "CmdLineEnter" },
 	init = function()
@@ -97,7 +94,7 @@ return {
 			},
 		},
 		sources = {
-			default = { "snippets", "lsp", "path", "buffer", "copilot" },
+			default = { "snippets", "lsp", "path", "buffer" },
 			per_filetype = {
 				markdown = { "snippets", "lsp", "path" },
 			},
@@ -116,12 +113,6 @@ return {
 					should_show_items = function(ctx)
 						return markdown_link_target(ctx) == nil
 					end,
-				},
-				copilot = {
-					name = "copilot",
-					module = "blink-copilot",
-					score_offset = 100,
-					async = true,
 				},
 			},
 		},

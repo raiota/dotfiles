@@ -1,6 +1,10 @@
 return {
 	"nvimdev/lspsaga.nvim",
 	opts = {
+		-- 現在位置は nvim-navic が winbar に出す
+		symbol_in_winbar = {
+			enable = false,
+		},
 		diagnostic = {
 			max_height = 0.8,
 			keys = {

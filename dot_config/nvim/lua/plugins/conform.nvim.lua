@@ -13,8 +13,8 @@ return {
 			json = { "prettierd", stop_after_first = true },
 			yaml = { "prettierd", stop_after_first = true },
 			markdown = { "prettierd", stop_after_first = true },
-			html = { "prettier", stop_after_first = true },
-			css = { "prettier", stop_after_first = true },
+			html = { "prettierd", stop_after_first = true },
+			css = { "prettierd", stop_after_first = true },
 		},
 		format_on_save = function(bufnr)
 			if require("trust").trusted(vim.api.nvim_buf_get_name(bufnr)) then

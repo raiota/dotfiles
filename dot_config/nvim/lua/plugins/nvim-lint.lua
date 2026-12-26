@@ -8,7 +8,19 @@ return {
 			yaml = { "redocly" },
 			yml = { "redocly" },
 		},
-		linters = {},
+		linters = {
+			-- redocly は OpenAPI 用なので、ほかの YAML では動かさない
+			redocly = {
+				condition = function()
+					for _, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, 50, false)) do
+						if line:match("^[\"']?openapi[\"']?%s*:") or line:match("^[\"']?swagger[\"']?%s*:") then
+							return true
+						end
+					end
+					return false
+				end,
+			},
+		},
 	},
 	-- [LazyVim/lua/lazyvim/plugins/linting.lua at main · LazyVim/LazyVim](https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/linting.lua)
 	config = function(_, opts)
