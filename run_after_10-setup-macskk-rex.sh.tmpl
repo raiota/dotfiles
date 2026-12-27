@@ -1,0 +1,44 @@
+#!/bin/bash
+{{ if eq .chezmoi.os "darwin" -}}
+# macSKK の互換性の設定で、Rex の「空文字挿入」を有効にする。
+#
+# これがないと、かなモードに切り替える Ctrl+J が改行としてシェルにも届く。
+# Rex の設定がすでにあれば、手で変えたものを上書きしないように何もしない。
+
+domain="net.mtgto.inputmethod.macSKK"
+app="com.superlogical.rex"
+
+[ -d "/Library/Input Methods/macSKK.app" ] || exit 0
+[ -n "${CI:-}" ] && exit 0
+# コンテナは macSKK を初めて起動したときに macOS が作るので、それまでは何もしない
+[ -d "{{ .chezmoi.homeDir }}/Library/Containers/${domain}/Data" ] || exit 0
+command -v jq >/dev/null 2>&1 || exit 0
+
+tmpdir="$(mktemp -d)"
+trap 'rm -rf "${tmpdir}"' EXIT
+prefs="${tmpdir}/prefs.plist"
+
+# 一度も変えていないと設定に何も書かれていない。書き込むと macSKK の既定の一覧は使われなくなるので、同じ内容から始める
+default_workarounds='[
+  {"bundleIdentifier": "net.kovidgoyal.kitty", "insertBlankString": true, "treatFirstCharacterAsMarkedText": false, "showMarkerWhenEmpty": true},
+  {"bundleIdentifier": "jp.naver.line.mac", "insertBlankString": true, "treatFirstCharacterAsMarkedText": false, "showMarkerWhenEmpty": false},
+  {"bundleIdentifier": "org.alacritty", "insertBlankString": true, "treatFirstCharacterAsMarkedText": false, "showMarkerWhenEmpty": true},
+  {"bundleIdentifier": "co.zeit.hyper", "insertBlankString": false, "treatFirstCharacterAsMarkedText": true, "showMarkerWhenEmpty": true}
+]'
+
+defaults export "${domain}" "${prefs}" || exit 0
+workarounds="$(plutil -extract workarounds json -o - "${prefs}" 2>/dev/null)" || workarounds="${default_workarounds}"
+jq -e --arg app "${app}" 'any(.[]; .bundleIdentifier == $app)' <<<"${workarounds}" >/dev/null && exit 0
+
+workarounds="$(jq -c --arg app "${app}" \
+  '. + [{bundleIdentifier: $app, insertBlankString: true, treatFirstCharacterAsMarkedText: false, showMarkerWhenEmpty: false}]' \
+  <<<"${workarounds}")" &&
+  plutil -replace workarounds -json "${workarounds}" "${prefs}" &&
+  defaults import "${domain}" "${prefs}" || {
+  echo "chezmoi: could not set up macSKK for Rex; turn on 空文字挿入 from the macSKK input menu in Rex" >&2
+  exit 0
+}
+# macSKK は設定を起動したときに読む。止めると macOS がすぐ起動し直す
+killall macSKK 2>/dev/null
+exit 0
+{{ end -}}
