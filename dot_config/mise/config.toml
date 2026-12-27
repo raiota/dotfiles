@@ -16,7 +16,6 @@ paranoid = true
 bun = "1.4"
 go = "1.27"
 java = "temurin-25"
-agent-browser = "latest"
 lua-language-server = "latest"
 markdownlint-cli2 = "latest"
 marksman = "latest"
@@ -31,6 +30,9 @@ stylua = "latest"
 "npm:typescript-language-server" = "latest"
 "npm:@redocly/cli" = "latest"
 "npm:@nulab/bee" = "latest"
+# 手引き（agent-browser skills get core）は npm パッケージにだけ入っている。
+# 名前を agent-browser だけにすると実行ファイル単体が入り、手引きを読めない。
+"npm:agent-browser" = "latest"
 # cf は 1.0.0 の正式版まではプレリリースしかなく、latest だと公開前の古い 0.x が選ばれるので版を書く。
 "npm:cf" = "1.0.0-rc.5"
 ghcup = "latest"
