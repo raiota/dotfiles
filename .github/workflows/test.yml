@@ -40,6 +40,12 @@ jobs:
           chezmoi apply -S . --force
           CLAUDE_CONFIG_DIR="$HOME/.config/claude" rex skill status
           jq -e '.hooks.SessionStart | tostring | contains("rex")' ~/.config/claude/settings.json
+      # 手引きは npm 版にだけ入っている。入れ方が変わって読めなくなったら気づけるようにする
+      - name: Check agent-browser
+        run: |
+          mise exec -- agent-browser skills get core > /dev/null
+          mise exec -- agent-browser open about:blank
+          mise exec -- agent-browser close
   test-on-ubuntu:
     name: test on Ubuntu
     runs-on: ubuntu-latest
@@ -55,3 +61,7 @@ jobs:
           echo "/home/linuxbrew/.linuxbrew/sbin" >> "$GITHUB_PATH"
       - name: Install dotfiles
         run: sh -c "$(curl -fsLS --proto '=https' --tlsv1.2 https://get.chezmoi.io)" -- init --apply -S .
+      # 手引きは npm 版にだけ入っている。入れ方が変わって読めなくなったら気づけるようにする
+      - name: Check agent-browser
+        run: |
+          mise exec -- agent-browser skills get core > /dev/null
