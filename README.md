@@ -55,6 +55,16 @@ On each Mac, start Rex once, open the command palette (`Cmd+Shift+P`) and run `A
 
 Rex does not watch its config: after `chezmoi apply`, reload it with `Ctrl+A Shift+R`.
 
+## Claude Code
+
+Browser work goes through `agent-browser`. The `chrome-devtools-mcp` plugin is off by default; turn it on only in a repository that needs performance traces or heap snapshots:
+
+```sh
+claude plugin install chrome-devtools-mcp@claude-plugins-official --scope local
+```
+
+Skills written by others are listed in `.chezmoiexternal.toml`, pinned to a commit. To update one, read the upstream diff, then change the commit (and the checksum, if the entry has one).
+
 ## Git Configuration
 
 Firstly, applying this project will generate git configuration directories like below.

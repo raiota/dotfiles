@@ -1,0 +1,16 @@
+# ほかの人が作ったスキルは、中身を読んでからコミットを固定して配る。
+# 更新するときは、差分を読んでから url のコミット（と、あれば sha256）を書き換える。
+# GitHub が作る tar.gz はバイト列が変わることがあるので、archive には sha256 を付けない。
+
+# 方針が固まる前に、推奨案付きの質問で判断を詰める（MIT License, Copyright (c) 2026 Matt Pocock）
+[".config/claude/skills/grilling/SKILL.md"]
+  type = "file"
+  url = "https://raw.githubusercontent.com/mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md"
+  checksum.sha256 = "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+
+# AI が書いた日本語を、意味を保って読みやすくする。v3.6.1（MIT License, Copyright は同梱の LICENSE）
+[".config/claude/skills/yomiyasu"]
+  type = "archive"
+  url = "https://github.com/nanaism/yomiyasu/archive/c39bffbcac7461f8d93c4f7c0c379d691ad947bc.tar.gz"
+  stripComponents = 3
+  include = ["*/skills/yomiyasu/**"]
