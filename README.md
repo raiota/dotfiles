@@ -63,7 +63,7 @@ Browser work goes through `agent-browser`. The `chrome-devtools-mcp` plugin is o
 claude plugin install chrome-devtools-mcp@claude-plugins-official --scope local
 ```
 
-Skills written by others are listed in `.chezmoiexternal.toml`, pinned to a commit and a checksum. To update one, read the upstream diff, then change both.
+Skills written by others are listed in `.chezmoiexternal.toml`, pinned to a commit. To update one, read the upstream diff, then change the commit (and the checksum, if the entry has one).
 
 ## Git Configuration
 
