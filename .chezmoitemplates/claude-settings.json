@@ -205,7 +205,7 @@
   "enabledPlugins": {
     "skill-creator@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
-    "chrome-devtools-mcp@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": false,
     "voicevox@raiota": true,
     "raiota-slides@raiota": true
   },

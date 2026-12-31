@@ -1,0 +1,8 @@
+# ほかの人が作ったスキルは、中身を読んでからコミットを固定して配る。
+# 更新するときは、差分を読んでから url のコミットと sha256 を書き換える。
+
+# 方針が固まる前に、推奨案付きの質問で判断を詰める（MIT License, Copyright (c) 2026 Matt Pocock）
+[".config/claude/skills/grilling/SKILL.md"]
+  type = "file"
+  url = "https://raw.githubusercontent.com/mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md"
+  checksum.sha256 = "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
